@@ -45,21 +45,32 @@ export default function Chat({ userId, apiUrl, onMessage }) {
 
   if (!started) {
     return (
-      <div className="chat-start">
-        <div className="chat-start-card">
+      <div className="hero">
+        <div className="hero-badge">🟢 PERSISTENT MEMORY · QWEN CLOUD</div>
+        <h2 className="hero-title">
+          The trading coach that <span className="hero-gradient">remembers you.</span>
+        </h2>
+        <p className="hero-subtitle">
+          Chat, get called out on your patterns, log predictions, and watch your
+          behavioral profile evolve over time.
+        </p>
+
+        <div className="hero-card">
           <div className="coach-avatar">🧠</div>
-          <h2>Your AI Trading Coach</h2>
+          <h3>Your AI Trading Coach</h3>
           <p>
-            I remember everything — your past predictions, your behavioral patterns, your
-            wins and losses. I get smarter about <em>you</em> the more we talk.
+            I remember everything — your past predictions, behavioral patterns, wins
+            and losses. I get smarter about <em>you</em> the more we talk.
           </p>
-          <div className="features">
-            <div className="feature">🎯 Tracks your prediction accuracy</div>
-            <div className="feature">⚠️ Calls out your FOMO & panic patterns</div>
-            <div className="feature">📈 Personalized market coaching</div>
-            <div className="feature">🧠 Persistent memory across sessions</div>
+
+          <div className="feature-pills">
+            <span className="feature-pill">🎯 Tracks accuracy</span>
+            <span className="feature-pill">⚠️ Calls out FOMO</span>
+            <span className="feature-pill">📈 Personal coaching</span>
+            <span className="feature-pill">🧠 Persistent memory</span>
           </div>
-          <p className="starter-label">Ask me anything to get started:</p>
+
+          <p className="try-asking-label">TRY ASKING</p>
           <div className="starters-grid">
             {STARTER_QUESTIONS.map((q, i) => (
               <button key={i} className="starter-btn" onClick={() => send(q)}>{q}</button>

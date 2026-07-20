@@ -7,6 +7,13 @@ import Memories from "./components/Memories";
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
 const DEFAULT_USER = "user_" + Math.random().toString(36).slice(2, 10);
 
+const TABS = [
+  { id: "chat", label: "Chat", icon: "💬" },
+  { id: "profile", label: "Profile", icon: "👤" },
+  { id: "predictions", label: "Predictions", icon: "🎯" },
+  { id: "memories", label: "Memory Log", icon: "🧠" },
+];
+
 export default function App() {
   const [userId] = useState(() => localStorage.getItem("tm_user_id") || (() => {
     const id = DEFAULT_USER;
@@ -15,63 +22,58 @@ export default function App() {
   })());
   const [tab, setTab] = useState("chat");
   const [profile, setProfile] = useState(null);
+  const [online, setOnline] = useState(false);
 
   const loadProfile = async () => {
     try {
       const res = await fetch(`${API_URL}/profile/${userId}`);
-      if (res.ok) setProfile(await res.json());
-    } catch {}
+      if (res.ok) { setProfile(await res.json()); setOnline(true); }
+    } catch {
+      setOnline(false);
+    }
   };
 
-  useEffect(() => { loadProfile(); }, []);
+  useEffect(() => {
+    loadProfile();
+    fetch(`${API_URL}/health`).then((r) => setOnline(r.ok)).catch(() => setOnline(false));
+  }, []);
 
   return (
     <div className="app">
+      <div className="bg-blob bg-blob-1" />
+      <div className="bg-blob bg-blob-2" />
+
       <header className="header">
         <div className="header-left">
           <span className="logo-icon">🧠</span>
           <div>
-            <h1 className="logo-text">TradeMemory</h1>
-            <span className="logo-sub">AI Trading Coach That Never Forgets</span>
+            <h1 className="logo-text">
+              Trade<span className="logo-accent">Memory</span>
+            </h1>
+            <span className="logo-sub">AI Trading Coach with Persistent Memory</span>
           </div>
         </div>
         <div className="header-right">
-          {profile && (
-            <div className="header-stats">
-              <div className="hstat">
-                <span>{profile.stats.prediction_count}</span>
-                <label>Predictions</label>
-              </div>
-              <div className="hstat">
-                <span>{profile.stats.accuracy_pct}%</span>
-                <label>Accuracy</label>
-              </div>
-              <div className="hstat">
-                <span>{profile.stats.total_messages}</span>
-                <label>Messages</label>
-              </div>
-            </div>
-          )}
-          <div className="user-badge">
-            <span className="online-dot" />
-            {userId.slice(0, 12)}
+          <div className={`status-pill ${online ? "status-online" : "status-offline"}`}>
+            <span className="status-dot" />
+            {online ? "online" : "offline"}
           </div>
+          <div className="user-badge">{userId.slice(0, 14)}</div>
         </div>
       </header>
 
-      <div className="hackathon-banner">
-        🏆 QwenCloud Global AI Hackathon 2026 · MemoryAgent Track · Powered by Qwen
+      <div className="info-banner">
+        QwenCloud Global AI Hackathon 2026 · MemoryAgent Track · api {API_URL}
       </div>
 
-      <nav className="tabs">
-        {[
-          { id: "chat", label: "💬 Coach Chat" },
-          { id: "profile", label: "📊 My Profile" },
-          { id: "predictions", label: "🎯 Predictions" },
-          { id: "memories", label: "🧠 Memory Log" },
-        ].map(t => (
-          <button key={t.id} className={tab === t.id ? "active" : ""} onClick={() => { setTab(t.id); loadProfile(); }}>
-            {t.label}
+      <nav className="pill-tabs">
+        {TABS.map((t) => (
+          <button
+            key={t.id}
+            className={`pill-tab ${tab === t.id ? "active" : ""}`}
+            onClick={() => { setTab(t.id); loadProfile(); }}
+          >
+            <span className="pill-icon">{t.icon}</span> {t.label}
           </button>
         ))}
       </nav>
@@ -84,7 +86,7 @@ export default function App() {
       </main>
 
       <footer className="footer">
-        <p>TradeMemory — Built with Qwen Cloud · QwenCloud Global AI Hackathon 2026 · MemoryAgent Track</p>
+        <p>Built for QwenCloud Global AI Hackathon 2026 · MemoryAgent Track</p>
       </footer>
     </div>
   );

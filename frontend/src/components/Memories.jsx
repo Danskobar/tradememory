@@ -34,9 +34,12 @@ export default function Memories({ userId, apiUrl }) {
       </div>
 
       <div className="mem-filters">
-        {types.map(t => (
+        <button className={`mem-filter ${filter === "all" ? "active" : ""}`} onClick={() => setFilter("all")}>
+          All ({memories.length})
+        </button>
+        {types.filter(t => t !== "all").map(t => (
           <button key={t} className={`mem-filter ${filter === t ? "active" : ""}`} onClick={() => setFilter(t)}>
-            {t === "all" ? `All (${memories.length})` : `${TYPE_LABELS[t]?.icon || "🧠"} ${t} (${memories.filter(m => m.type === t).length})`}
+            {TYPE_LABELS[t]?.icon || "🧠"} {t} ({memories.filter(m => m.type === t).length})
           </button>
         ))}
       </div>
@@ -44,8 +47,9 @@ export default function Memories({ userId, apiUrl }) {
       {loading ? (
         <div className="loading">Loading memories...</div>
       ) : filtered.length === 0 ? (
-        <div className="empty-state">
-          <p>No memories of this type yet.</p>
+        <div className="empty-state-card">
+          <div className="empty-icon">🧠</div>
+          <h3>No memories of this type yet</h3>
           <p>The more you chat with your coach, the richer your memory profile becomes.</p>
         </div>
       ) : (
@@ -73,11 +77,6 @@ export default function Memories({ userId, apiUrl }) {
           history across sessions. Unlike standard AI chatbots that forget everything when
           you close the tab, your coach builds a growing behavioral model that makes each
           conversation more personalized than the last.
-        </p>
-        <p>
-          Memories are categorized by type (asset interests, behavioral signals, risk flags)
-          and weighted by importance — so the most critical insights about your trading
-          psychology are always prioritized in context.
         </p>
       </div>
     </div>

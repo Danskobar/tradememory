@@ -30,6 +30,16 @@ export default function Predictions({ userId, apiUrl, onUpdate }) {
   const correct = resolved.filter(p => p.was_correct === 1).length;
   const accuracy = resolved.length > 0 ? Math.round(correct / resolved.length * 100) : 0;
 
+  if (predictions.length === 0 && !loading) {
+    return (
+      <div className="empty-state-card">
+        <div className="empty-icon">🎯</div>
+        <h3>No predictions tracked yet</h3>
+        <p>Go to Chat and tell your coach what you think will happen — it automatically tracks your calls.</p>
+      </div>
+    );
+  }
+
   return (
     <div className="predictions-tab">
       <div className="pred-header">
@@ -37,22 +47,20 @@ export default function Predictions({ userId, apiUrl, onUpdate }) {
         <p>Every market call you make is logged and scored. Your coach uses this to hold you accountable.</p>
       </div>
 
-      {predictions.length > 0 && (
-        <div className="pred-stats">
-          <div className="pred-stat">
-            <span>{predictions.length}</span><label>Total Calls</label>
-          </div>
-          <div className="pred-stat accent">
-            <span>{accuracy}%</span><label>Accuracy</label>
-          </div>
-          <div className="pred-stat">
-            <span>{correct}/{resolved.length}</span><label>Correct/Resolved</label>
-          </div>
-          <div className="pred-stat">
-            <span>{unresolved.length}</span><label>Open Calls</label>
-          </div>
+      <div className="pred-stats">
+        <div className="pred-stat">
+          <span>{predictions.length}</span><label>Total Calls</label>
         </div>
-      )}
+        <div className="pred-stat accent">
+          <span>{accuracy}%</span><label>Accuracy</label>
+        </div>
+        <div className="pred-stat">
+          <span>{correct}/{resolved.length}</span><label>Correct/Resolved</label>
+        </div>
+        <div className="pred-stat">
+          <span>{unresolved.length}</span><label>Open Calls</label>
+        </div>
+      </div>
 
       {unresolved.length > 0 && (
         <div className="pred-section">
@@ -90,13 +98,6 @@ export default function Predictions({ userId, apiUrl, onUpdate }) {
               {p.reasoning && <p className="pred-reasoning">"{p.reasoning.slice(0, 120)}..."</p>}
             </div>
           ))}
-        </div>
-      )}
-
-      {predictions.length === 0 && !loading && (
-        <div className="empty-state">
-          <p>No predictions tracked yet.</p>
-          <p>Go to Chat and tell your coach what you think will happen — it automatically tracks your calls.</p>
         </div>
       )}
     </div>

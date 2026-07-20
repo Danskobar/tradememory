@@ -11,7 +11,15 @@ export default function Profile({ userId, apiUrl, profile, onRefresh }) {
     setClearing(false);
   };
 
-  if (!profile) return <div className="loading">Loading your profile...</div>;
+  if (!profile) {
+    return (
+      <div className="empty-state-card">
+        <div className="empty-icon">👤</div>
+        <h3>No profile data yet</h3>
+        <p>Start chatting to build one.</p>
+      </div>
+    );
+  }
 
   const { stats } = profile;
   const panicLevel = Math.min(100, stats.panic_seller_score * 20);
@@ -60,7 +68,7 @@ export default function Profile({ userId, apiUrl, profile, onRefresh }) {
       <div className="behavior-section">
         <h3>Behavioral Analysis</h3>
         <p className="behavior-intro">
-          Your coach has detected these patterns across your conversations. 
+          Your coach has detected these patterns across your conversations.
           Awareness is the first step to better trading discipline.
         </p>
 
